@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Lead;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Manager extends Model
+{
+    protected $fillable = ['name'];
+
+    public function leads(): HasMany {
+        return $this->hasMany(Lead::class);
+    }
+}
